@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* =====================================================================
+   Paleta del proyecto: un solo acento (violeta) + colores con significado.
+   Las utilidades de Tailwind (bg-panel, text-tenue…) leen estas variables,
+   así que basta cambiarlas para pasar de modo oscuro a modo claro.
+   ===================================================================== */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-fondo: #09090f;
+  --color-panel: #111119;
+  --color-panel-2: #171722;
+  --color-borde: #ffffff14;
+  --color-texto: #ededf3;
+  --color-tenue: #a1a1b5;
+  --color-sutil: #ffffff0d;      /* capas suaves: hover, skeletons */
+  --color-sutil-2: #ffffff1a;
+
+  --color-acento: #8b5cf6;
+  --color-acento-suave: #c4b5fd; /* texto sobre fondos con acento */
+  --color-acento-2: #22d3ee;
+  --color-ok: #34d399;
+  --color-mal: #f87171;
+  --color-aviso: #fbbf24;
+}
+
+/* Modo claro: mismos nombres, otros valores (contraste AA sobre fondo claro) */
+:root[data-tema="claro"] {
+  --color-fondo: #f5f5fa;
+  --color-panel: #ffffff;
+  --color-panel-2: #f0f0f6;
+  --color-borde: #0f0f1a1a;
+  --color-texto: #15151f;
+  --color-tenue: #5a5a6e;
+  --color-sutil: #0f0f1a0a;
+  --color-sutil-2: #0f0f1a14;
+
+  --color-acento: #7c3aed;
+  --color-acento-suave: #6d28d9;
+  --color-acento-2: #0e7490;
+  --color-ok: #047857;
+  --color-mal: #dc2626;
+  --color-aviso: #b45309;
+  color-scheme: light;
+}
+:root { color-scheme: dark; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+/* Halo de color detrás de todo para dar profundidad */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(600px 400px at 85% -10%, #8b5cf633, transparent 70%),
+    radial-gradient(500px 400px at 10% 110%, #22d3ee1f, transparent 70%);
+  z-index: 0;
+}
+:root[data-tema="claro"] body::before {
+  background:
+    radial-gradient(600px 400px at 85% -10%, #8b5cf61f, transparent 70%),
+    radial-gradient(500px 400px at 10% 110%, #0e74901a, transparent 70%);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Foco visible solo al navegar con teclado (accesibilidad).
+   Va en @layer base para que una utilidad como focus-visible:outline-none pueda anularlo. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* Barra de scroll discreta */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-sutil-2); border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+input[type="range"] { accent-color: var(--color-acento); }
+
+/* Destello cuando un dato cambia en tiempo real */
+@keyframes destello-sube { 0% { box-shadow: 0 0 0 0 #34d39900; } 30% { box-shadow: 0 0 0 3px #34d39966, 0 0 32px -4px #34d399aa; } 100% { box-shadow: 0 0 0 0 #34d39900; } }
+@keyframes destello-baja { 0% { box-shadow: 0 0 0 0 #f8717100; } 30% { box-shadow: 0 0 0 3px #f8717166, 0 0 32px -4px #f87171aa; } 100% { box-shadow: 0 0 0 0 #f8717100; } }
+.destello-sube { animation: destello-sube 1.8s ease-out; }
+.destello-baja { animation: destello-baja 1.8s ease-out; }
+
+@keyframes pulso { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+.punto-vivo { animation: pulso 2s ease-in-out infinite; }
+
+/* Respeta a quien prefiere menos movimiento en su sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
