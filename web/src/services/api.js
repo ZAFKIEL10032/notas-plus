@@ -36,6 +36,6 @@ conAviso.suscribir = (fn) => {
   }
 }
 
-// El modo demo (y sus 200 estudiantes de prueba) solo se descarga si de verdad se usa
+// El modo demo (y sus 160 alumnos de prueba) solo se descarga si de verdad se usa
 export const api = MODO_DEMO ? (await import('./demoAdapter')).demoAdapter : conAviso
 export { MODO_DEMO }

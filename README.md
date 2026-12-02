@@ -65,6 +65,7 @@ web/src/
 │   ├── Alumnos.jsx       inscripción (con cupo), promedios y estado de cada alumno
 │   ├── Evaluaciones.jsx  notas de exámenes y de prácticas (intentos), edición en la celda
 │   ├── Catalogo.jsx      grupos, exámenes, prácticas y profesores
+│   ├── Modelo.jsx        diagrama entidad-relación interactivo
 │   ├── Analisis.jsx      descriptiva, histograma, cajas por grupo y dificultad, correlación
 │   ├── Prediccion.jsx regresión, simulador y doble verificación SQL vs JS
 │   └── LabSQL.jsx     ver y ejecutar cada vista/función
@@ -97,6 +98,7 @@ React 19 · Vite · Tailwind CSS 4 · Apache ECharts 6 · Motion (animaciones) �
 | --- | --- | --- |
 | Filtros globales | Dashboard, Análisis | Chips de grupo (paralelo) + selector de fuente: **nota final**, **exámenes** o **prácticas**. Los cálculos los hace PostgreSQL (`fn_kpis`, `fn_histograma`…). Los filtros quedan en la URL. |
 | Gráficos que llevan al detalle | Dashboard, Análisis, Predicción | Clic en un examen → sus notas · clic en el histograma → quiénes están en ese rango · clic en un grupo → filtra · clic en un punto de la dispersión → ficha del alumno. |
+| Modelo de datos | Modelo de datos | Diagrama entidad-relación interactivo: al tocar una tabla se ven sus columnas, claves (PK/FK), restricciones, relaciones 1:N, triggers, las vistas que la usan y cuántos registros tiene en ese momento. |
 | Ficha del alumno | Desde cualquier página | Exámenes y prácticas vs. promedio del curso, intentos, radar + historial de cambios (solo docentes). |
 | Buscador global | `Ctrl + K` (o ⌘K) | Busca alumnos (nombre, matrícula o CI), páginas y acciones con el teclado. |
 | Tiempo real visible | Todas | Indicador "● En vivo"; las tarjetas destellan y muestran la diferencia (▲ +0,08) cuando otro usuario cambia una nota. |

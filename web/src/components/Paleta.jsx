@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Search, CornerDownLeft, LayoutDashboard, Users, ClipboardList, BarChart3, TrendingUp, FlaskConical, Sun, Moon, LogIn, LogOut, UserRound, Library } from 'lucide-react'
+import { Search, CornerDownLeft, LayoutDashboard, Users, ClipboardList, BarChart3, TrendingUp, FlaskConical, Sun, Moon, LogIn, LogOut, UserRound, Library, Database } from 'lucide-react'
 import { api } from '@/services/api'
 import { useFicha } from '@/context/FichaContext'
 import { useTema } from '@/context/TemaContext'
@@ -16,6 +16,7 @@ const PAGINAS = [
   { a: '/evaluaciones', texto: 'Evaluaciones · exámenes', icono: ClipboardList },
   { a: '/evaluaciones?tab=practicas', texto: 'Evaluaciones · prácticas', icono: ClipboardList },
   { a: '/catalogo', texto: 'Catálogo (grupos, exámenes, prácticas, profesores)', icono: Library },
+  { a: '/modelo', texto: 'Modelo de datos (diagrama entidad-relación)', icono: Database },
   { a: '/analisis', texto: 'Análisis estadístico', icono: BarChart3 },
   { a: '/prediccion', texto: 'Predicción (regresión)', icono: TrendingUp },
   { a: '/sql', texto: 'Laboratorio SQL', icono: FlaskConical },

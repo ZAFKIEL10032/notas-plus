@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { LayoutDashboard, Users, ClipboardList, Library, BarChart3, TrendingUp, FlaskConical, LogIn, LogOut, UserCircle2, Search, Sun, Moon } from 'lucide-react'
+import { LayoutDashboard, Users, ClipboardList, Library, Database, BarChart3, TrendingUp, FlaskConical, LogIn, LogOut, UserCircle2, Search, Sun, Moon } from 'lucide-react'
 import { useAuth } from '@/context/AuthContext'
 import { useTema } from '@/context/TemaContext'
 import { api, MODO_DEMO } from '@/services/api'
@@ -14,9 +14,10 @@ const RUTAS = [
   { a: '/alumnos', texto: 'Alumnos', corto: 'Alumnos', icono: Users },
   { a: '/evaluaciones', texto: 'Evaluaciones', corto: 'Notas', icono: ClipboardList },
   { a: '/catalogo', texto: 'Catálogo', corto: 'Catálogo', icono: Library },
+  { a: '/modelo', texto: 'Modelo de datos', corto: 'Modelo', icono: Database, soloEscritorio: true },
   { a: '/analisis', texto: 'Análisis', corto: 'Análisis', icono: BarChart3 },
   { a: '/prediccion', texto: 'Predicción', corto: 'Predecir', icono: TrendingUp },
-  { a: '/sql', texto: 'Laboratorio SQL', corto: 'SQL', icono: FlaskConical },
+  { a: '/sql', texto: 'Laboratorio SQL', corto: 'SQL', icono: FlaskConical, soloEscritorio: true },
 ]
 
 const esMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
@@ -214,7 +215,7 @@ export default function Layout() {
 
       {/* Barra inferior (celular) */}
       <nav aria-label="Principal" className="fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-2xl border border-borde bg-panel/90 p-1.5 backdrop-blur-xl lg:hidden">
-        {RUTAS.map(({ a, texto, corto, icono: Icono }) => (
+        {RUTAS.filter((r) => !r.soloEscritorio).map(({ a, texto, corto, icono: Icono }) => (
           <NavLink
             key={a}
             to={a}

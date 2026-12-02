@@ -183,6 +183,18 @@ export const supabaseAdapter = {
   eliminarProfesor: (dni) => r(supabase.from('profesor').delete().eq('dni', dni)),
 
   // ---------------- Auditoría ----------------
+  // Cuántos registros tiene cada tabla (para el diagrama del modelo de datos).
+  // head: true pide solo el conteo, sin traer las filas.
+  getConteos: async () => {
+    const tablas = ['grupo', 'alumno', 'examen', 'alumno_examen', 'practica', 'alumno_practica', 'profesor', 'profesor_practica', 'auditoria_notas']
+    const conteos = await Promise.all(
+      tablas.map(async (t) => {
+        const { count, error } = await supabase.from(t).select('*', { count: 'exact', head: true })
+        return [t, error ? null : count] // auditoria_notas: null para visitantes sin sesión (RLS)
+      }),
+    )
+    return Object.fromEntries(conteos)
+  },
   getAuditoria: (limite = 20) => r(supabase.from('auditoria_notas').select('*').order('fecha', { ascending: false }).limit(limite)),
   getAuditoriaAlumno: (matricula) =>
     r(supabase.from('auditoria_notas').select('*').eq('matricula', matricula).order('fecha', { ascending: false }).limit(30)),

@@ -8,6 +8,7 @@ const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Alumnos = lazy(() => import('./pages/Alumnos'))
 const Evaluaciones = lazy(() => import('./pages/Evaluaciones'))
 const Catalogo = lazy(() => import('./pages/Catalogo'))
+const Modelo = lazy(() => import('./pages/Modelo'))
 const Analisis = lazy(() => import('./pages/Analisis'))
 const Prediccion = lazy(() => import('./pages/Prediccion'))
 const LabSQL = lazy(() => import('./pages/LabSQL'))
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="alumnos" element={conCarga(Alumnos)} />
         <Route path="evaluaciones" element={conCarga(Evaluaciones)} />
         <Route path="catalogo" element={conCarga(Catalogo)} />
+        <Route path="modelo" element={conCarga(Modelo)} />
         {/* rutas del modelo anterior: siguen funcionando si alguien guardó el enlace */}
         <Route path="estudiantes" element={<Navigate to="/alumnos" replace />} />
         <Route path="notas" element={<Navigate to="/evaluaciones" replace />} />

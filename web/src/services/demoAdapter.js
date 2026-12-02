@@ -473,6 +473,13 @@ export const demoAdapter = {
     }),
 
   // ---------------- Auditoría y tiempo real ----------------
+  getConteos: () =>
+    espera({
+      grupo: db.grupo.length, alumno: db.alumno.length, examen: db.examen.length,
+      alumno_examen: db.alumno_examen.length, practica: db.practica.length,
+      alumno_practica: db.alumno_practica.length, profesor: db.profesor.length,
+      profesor_practica: db.profesor_practica.length, auditoria_notas: db.auditoria.length,
+    }),
   getAuditoria: (limite = 20) => espera(db.auditoria.slice(0, limite)),
   getAuditoriaAlumno: (matricula) => espera(db.auditoria.filter((a) => a.matricula === matricula).slice(0, 30)),
   suscribir: (fn) => {
